@@ -33,7 +33,7 @@ namespace ClearMind
 
         public void MainMenuInit()
         {
-            GameplaySetup.Instance.AddTab("ClearMind", "ClearMind.UI.settings.bsml", Config.Instance, MenuType.All);
+            GameplaySetup.Instance.AddTab("ClearMind", "ClearMind.UI.settings.bsml", new UI.SettingsHost(), MenuType.All);
         }
 
         [OnDisable]

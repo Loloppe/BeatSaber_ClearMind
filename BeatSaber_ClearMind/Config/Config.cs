@@ -1,21 +1,35 @@
-﻿using BeatSaberMarkupLanguage.Attributes;
-using CameraUtils.Core;
-using IPA.Config.Stores;
-using System.Collections.Generic;
-using System;
+﻿using IPA.Config.Stores;
+using IPA.Config.Stores.Attributes;
+using IPA.Config.Stores.Converters;
 using System.Runtime.CompilerServices;
 
 [assembly: InternalsVisibleTo(GeneratedStore.AssemblyVisibilityTarget)]
 namespace ClearMind
 {
+    public enum WallFill
+    {
+        Visible,
+        HiddenOnDecorative,
+        HiddenOnAll
+    }
+
+    public enum DecorativeOutline
+    {
+        Visible,
+        HiddenInHeadset,
+        HiddenEverywhere
+    }
+
     public class Config
     {
         public static Config Instance;
         public virtual bool Enabled { get; set; } = false;
-        public virtual bool OutsideTransparent { get; set; } = false;
-        public virtual bool ForceTransparent { get; set; } = false;
-        public virtual bool HideOutline { get; set; } = false;
-        public virtual bool HideDesktopView { get; set; } = false;
+
+        [UseConverter(typeof(EnumConverter<WallFill>))]
+        public virtual WallFill WallFill { get; set; } = WallFill.Visible;
+
+        [UseConverter(typeof(EnumConverter<DecorativeOutline>))]
+        public virtual DecorativeOutline DecorativeOutline { get; set; } = DecorativeOutline.Visible;
 
         /// <summary>
 		/// This is called whenever BSIPA reads the config from disk (including when file changes are detected).
