@@ -87,7 +87,7 @@ namespace ClearMind.HarmonyPatches
 
                 var hasRequirement = SongCore.Collections.GetCustomLevelSongDifficultyData(setupData.beatmapKey)?
                 .additionalDifficultyData?
-                ._requirements?.Any(x => x == "Noodle Extensions" || x == "Mapping Extensions") == true;
+                ._requirements?.Any(x => x == "Noodle Extensions" || x == "Mapping Extensions" || x == "Vivify") == true;
                 Config.Instance.Enabled = !hasRequirement;
             }
         }
