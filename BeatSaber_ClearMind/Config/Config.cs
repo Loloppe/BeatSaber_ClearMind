@@ -23,6 +23,9 @@ namespace ClearMind
     public class Config
     {
         public static Config Instance;
+
+        // Set automatically per map (off for Noodle/Mapping Extensions), so it isn't saved.
+        [Ignore]
         public virtual bool Enabled { get; set; } = false;
 
         [UseConverter(typeof(EnumConverter<WallFill>))]
