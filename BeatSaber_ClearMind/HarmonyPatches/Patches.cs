@@ -76,7 +76,7 @@ namespace ClearMind.HarmonyPatches
         }
 
         [HarmonyPatch(typeof(GameplayCoreInstaller), nameof(GameplayCoreInstaller.InstallBindings))]
-        static class ArcIntensity
+        static class DisableExtensions
         {
             static void Postfix(ref GameplayCoreInstaller __instance)
             {
