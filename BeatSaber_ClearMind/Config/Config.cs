@@ -24,7 +24,7 @@ namespace ClearMind
     {
         public static Config Instance;
 
-        // Set automatically per map (off for Noodle/Mapping Extensions), so it isn't saved.
+        // Set automatically per map (off for Noodle/Mapping Extensions/Vivify), so it isn't saved.
         [Ignore]
         public virtual bool Enabled { get; set; } = false;
 
