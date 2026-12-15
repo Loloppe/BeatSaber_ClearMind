@@ -1,9 +1,12 @@
 <settings-container>
 	<horizontal>
-		<text text='Wall' align='Center'/>
+		<text text='Walls' align='Center'/>
 	</horizontal>
-	<checkbox-setting apply-on-change="true" value="OutsideTransparent" text="Make non-gameplay wall transparent" align='Left'/>
-	<checkbox-setting apply-on-change="true" value="ForceTransparent" text="Make all wall transparent" align='Left'/>
-	<checkbox-setting apply-on-change="true" value="HideOutline" text="Hide non-gameplay wall outline in HMD only" align='Left'/>
-	<checkbox-setting apply-on-change="true" value="HideDesktopView" text="Hide non-gameplay wall outline in HMD and Desktop View" align='Left'/>
+	<dropdown-list-setting apply-on-change="true" value="wall-fill" options="wall-fill-options" formatter="format-wall-fill" text="Wall fill"
+		hover-hint="Hides the see-through inside of walls, leaving only their outline. Decorative walls are walls fully outside the four lanes, which you can never hit."/>
+	<dropdown-list-setting apply-on-change="true" value="decorative-outline" options="decorative-outline-options" formatter="format-decorative-outline" text="Decorative wall outline"
+		hover-hint="Hides the glowing frame of decorative walls. 'Hidden in headset' still shows it in the desktop view and recordings."/>
+	<horizontal>
+		<text text='Disabled automatically on Noodle/Mapping Extensions and Vivify maps.' font-size='3' italics='true' color='#AAAAAA' align='Center'/>
+	</horizontal>
 </settings-container>
